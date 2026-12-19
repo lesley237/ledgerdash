@@ -1,6 +1,6 @@
 # ledgerdash
 
-A small full-stack SaaS dashboard with email/password authentication, two subscription plans via Stripe Checkout (test mode), and a per-user dashboard displaying plan and account data.
+A small full-stack SaaS dashboard with email/password authentication, two subscription plans via CamPay Mobile Money (sandbox), and a per-user dashboard displaying plan and account data.
 
 **Status:** in development
 
