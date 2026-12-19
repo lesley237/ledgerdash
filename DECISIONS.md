@@ -30,23 +30,23 @@ Key technical choices made for `ledgerdash`, including alternatives considered a
 
 * **Rationale:** Authentication is security-sensitive; relying on a maintained library reduces the risk of subtle implementation bugs. The JWT strategy integrates cleanly with the App Router. Because the app only requires email and password login (no OAuth or magic links), managed auth providers would add unnecessary complexity and external dependency.
 
-## Payments: Flutterwave Inline + Webhooks (Test Mode)
+## Payments: CamPay Collect API (Demo Environment)
 
-* **Decision:** Use Flutterwave Inline (client-side checkout) paired with a webhook endpoint that verifies the `verif-hash` header and confirms the transaction server-side.
+* **Decision:** Use CamPay Collect API with webhooks for MTN Mobile Money and Orange Money, running in the `DEV` environment (`https://demo.campay.net`).
 
-* **Alternatives:** Stripe (unavailable in Cameroon), Paystack (no Cameroon support), mocked payment flow.
+* **Alternatives:** Stripe (unavailable in Cameroon), Flutterwave (Cameroon absent from self-registration country list), CamerPay (different signature format and fewer community references).
 
-* **Rationale:** Stripe does not list Cameroon among its supported merchant countries, making it impossible to open a Cameroon-registered merchant account. Flutterwave publishes Cameroon onboarding requirements, supports XAF collection, and provides a test environment out of the box.
+* **Rationale:** Neither Stripe nor Flutterwave supports self-registration from Cameroon. CamPay is a local provider supporting MTN Mobile Money and Orange Money with an immediate sandbox environment, documented test numbers (MTN `237677777777`, Orange `237699999999`), and webhook support.
 
-* **Scope boundary:** The project runs exclusively in test mode because live activation requires a registered business entity. Test mode simulates payments using test cards and mock accounts without moving real funds. The integration code path is identical to production; switching to live later only requires updating environment keys.
+* **Scope boundary:** The demo environment caps amounts at 25 XAF and moves no real funds. The integration code path is identical to production; switching to live later only requires updating the base URL and environment keys.
 
-## Webhook Verification: `verif-hash` Header + Transaction Verify Endpoint
+## Webhook Verification: JWT Signature + API Verification
 
-* **Decision:** Validate the incoming `verif-hash` header against `FLW_WEBHOOK_HASH`, then call Flutterwave's transaction verify endpoint to confirm the `amount` and `currency` before updating a user's plan.
+* **Decision:** Verify the JWT signature on incoming CamPay webhook callbacks using the App Webhook Key, then query CamPay's transaction status endpoint to confirm the `status` and `amount` before updating a user's plan.
 
-* **Rationale:** Flutterwave's `verif-hash` is a static secret echoed in the request header; it proves the sender knows the secret, not that the payload itself is untampered. If the hash ever leaks, a forged request could pass the header check. Performing a server-side verify call and comparing `amount` and `currency` against expected records prevents spoofing and underpayment upgrades.
+* **Rationale:** Verifying the JWT signature confirms that the callback originated from CamPay. Following up with a server-side status check adds a second layer of defense to ensure the payment actually succeeded and the amount matches the expected plan price.
 
-* **Why not rely on the header alone:** The header provides no integrity guarantee over the request body or payment amount.
+* **Why not rely on the callback payload alone:** A valid signature proves origin, not freshness. A callback payload could be replayed or contain stale state; calling the API confirms the transaction's current status.
 
 ## Force Dynamic Rendering on API Routes
 
