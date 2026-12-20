@@ -18,13 +18,13 @@ export default function Home() {
         <div className="mt-8 flex items-center gap-4">
           <Link
             href="/login"
-            className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-neutral-50 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-neutral-50 transition-colors duration-150 ease-standard hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Sign in
           </Link>
           <Link
             href="/signup"
-            className="text-sm text-neutral-500 underline-offset-4 hover:text-neutral-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="text-sm text-neutral-500 underline-offset-4 hover:text-neutral-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Create an account
           </Link>

@@ -31,11 +31,10 @@
   --radius-sm: 6px;
   --radius-md: 8px;
 
-  /* Motion */
+  /* Motion: custom easing token */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Base reset-ish styles — do not add resets that Tailwind preflight already has */
 html,
 body {
   background-color: var(--neutral-50);
@@ -57,7 +56,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Optional hairline helper used by cards later */
+/* Optional hairline helper */
 .hairline {
   border: 1px solid var(--neutral-200);
 }
