@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Tinted neutrals — oklch, not pure gray. From DESIGN_SYSTEM.md */
+  --neutral-50:  oklch(97% 0.01 250);
+  --neutral-100: oklch(94% 0.01 250);
+  --neutral-200: oklch(88% 0.01 250);
+  --neutral-500: oklch(50% 0.015 250);
+  --neutral-700: oklch(32% 0.02 250);
+
+  /* One accent color only */
+  --primary:       oklch(55% 0.15 250);
+  --primary-hover: oklch(40% 0.12 250);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Map CSS variables into Tailwind v4 theme so classes like bg-neutral-50 work */
+  --color-neutral-50:  var(--neutral-50);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-700: var(--neutral-700);
+  --color-primary:       var(--primary);
+  --color-primary-hover: var(--primary-hover);
+
+  /* Fonts — wired from layout.tsx via next/font variables */
+  --font-sans: var(--font-plus-jakarta);
+  --font-display: var(--font-newsreader);
+
+  /* Radii: 6px default, 8px max (DESIGN_SYSTEM.md) */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base reset-ish styles — do not add resets that Tailwind preflight already has */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--neutral-50);
+  color: var(--neutral-700);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus ring — every interactive element */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Numeric data in tables/metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Optional hairline helper used by cards later */
+.hairline {
+  border: 1px solid var(--neutral-200);
 }
